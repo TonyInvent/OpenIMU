@@ -140,8 +140,11 @@ class ZaruReceiver(OpenIMUReceiver):
 def main():
     is_win = sys.platform.startswith("win")
     parser = argparse.ArgumentParser(description="open_imu 3-state ESKF + ZARU live monitor")
-    parser.add_argument("-i", "--interface", default="pcan" if is_win else "socketcan")
-    parser.add_argument("-c", "--channel", default="PCAN_USBBUS1" if is_win else "can0")
+    parser.add_argument("-i", "--interface", default="pcan" if is_win else "socketcan",
+                        help="CAN backend: pcan, socketcan, or any python-can FD backend "
+                             "such as cansub (default: pcan on Windows, socketcan on Linux)")
+    parser.add_argument("-c", "--channel", default="PCAN_USBBUS1" if is_win else "can0",
+                        help="CAN channel (PCAN_USBBUS1 / can0 / cansub: aabbccdd-usb.local@1)")
     parser.add_argument("--f-clock", type=int, default=80)
     parser.add_argument("--calib-seconds", type=float, default=1.5)
     parser.add_argument("--history", type=float, default=5.0)

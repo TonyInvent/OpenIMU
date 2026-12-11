@@ -518,9 +518,10 @@ if __name__ == '__main__':
     is_win = sys.platform.startswith('win')
     parser = argparse.ArgumentParser(description="open_imu (ICM-45686 CAN-FD) ESKF Live Monitor")
     parser.add_argument('-i', '--interface', default='pcan' if is_win else 'socketcan',
-                        help="CAN backend (default: pcan on Windows, socketcan on Linux)")
+                        help="CAN backend: pcan, socketcan, or any python-can FD backend "
+                             "such as cansub (default: pcan on Windows, socketcan on Linux)")
     parser.add_argument('-c', '--channel', default='PCAN_USBBUS1' if is_win else 'can0',
-                        help="CAN channel (default: PCAN_USBBUS1 on Windows, can0 on Linux)")
+                        help="CAN channel (PCAN_USBBUS1 / can0 / cansub: aabbccdd-usb.local@1)")
     parser.add_argument('--f-clock', type=int, default=80, help="PCAN clock in MHz (default: 80)")
     parser.add_argument('--calib-seconds', type=float, default=1.5, help="Startup static calibration seconds")
     parser.add_argument('--history', type=float, default=5.0, help="Sliding window length in seconds")

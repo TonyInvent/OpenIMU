@@ -705,7 +705,8 @@ def parse_args():
                    choices=("auto", "socketcan", "pcan", "cansub"),
                    help="python-can backend (auto: socketcan on Linux, pcan on Windows)")
     p.add_argument("-c", "--channel", default=None,
-                   help="CAN channel/interface (auto: can0 / PCAN_USBBUS1)")
+                   help="CAN channel/interface (can0 / PCAN_USBBUS1 / "
+                        "cansub: aabbccdd-usb.local@1)")
     p.add_argument("--f-clock", type=int, default=80_000_000,
                    help="PCAN FD clock in Hz (PCAN-USB FD uses 80 MHz)")
     p.add_argument("--calib-seconds", type=float, default=2.0,
